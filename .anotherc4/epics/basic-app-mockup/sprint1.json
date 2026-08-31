@@ -1,0 +1,10 @@
+{
+  "name": "Detailed app mockup",
+  "description": "make a mockup of the application, use only test data.\n\nMake sure we have a dasboard and that all the basic functionlity is working.",
+  "isDone": true,
+  "acceptance_criteria": [
+    "working protope that runs in the browser.",
+    "make it look super cool"
+  ],
+  "attachments": []
+}

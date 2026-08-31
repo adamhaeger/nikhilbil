@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-28T11:09:14.965129+00:00",
+  "generatedBy": "llm",
+  "fingerprint": "5e40d78cb825a1d96d6cbe0b3f691d3ee439ae2528e87f8c922895df804d057f",
+  "manifests": {
+    "web/package.json": "57fc3ef8dab6e16d55f18e372fb61b333b30c42096266fa67e2deb70457b1568"
+  },
+  "prerequisites": [
+    {
+      "tool": "node",
+      "checkCommand": "node --version",
+      "hint": "Install Node.js 18+ from https://nodejs.org or via `brew install node` / nvm"
+    },
+    {
+      "tool": "npm",
+      "checkCommand": "npm --version",
+      "hint": "Ships with Node.js; see https://nodejs.org"
+    }
+  ],
+  "services": [
+    {
+      "id": "web",
+      "name": "NikhilBil Web App (PWA prototype)",
+      "kind": "app",
+      "cwd": "web",
+      "install": {
+        "command": "npm install",
+        "cwd": "web",
+        "checkPath": "web/node_modules"
+      },
+      "start": {
+        "command": "npm run dev"
+      },
+      "env": {},
+      "port": 5173,
+      "url": "http://localhost:5173",
+      "dependsOn": [],
+      "enabled": true,
+      "evidence": [
+        "README.md lines 14-18: `cd web` / `npm install` / `npm run dev        # http://localhost:5173`",
+        "web/package.json scripts.dev = \"vite\"",
+        "web/vite.config.ts uses @vitejs/plugin-react with no server.port override, so the Vite 5 default port 5173 applies"
+      ]
+    }
+  ],
+  "primaryServiceId": "web",
+  "notes": "Only one runnable service exists in this repo. Despite the C4 model listing a PocketBase backend, SQLite database, file storage and a scheduler/notifier, none of them exist in the source tree — there is no pb_hooks/, no pb_migrations/, no PocketBase binary or download script, and no docker-compose file. README.md is explicit: \"There is no backend. No PocketBase, no database, no API keys, and no network request to any external host.\" All data is mock and generated in-memory at startup by web/src/mocks/seed/buildSeed.ts, so a page refresh (or Settings -> Reset demo data) restores the seed.\n\nNo environment configuration is needed: there is no .env.example, no .env file and no import.meta.env usage requiring setup. Nothing to seed and no registry login.\n\nBecause no compose file exists, no infra services are declared. When Sprint 2 adds PocketBase, it will need to be run separately (PocketBase binary serving on its default port 8090) and web/src/mocks/hooks.ts reimplemented against the PocketBase JS SDK.\n\nUseful extra commands, all run from web/ (from README.md lines 20-24 and web/package.json): `npm test` (Vitest, single run), `npm run test:watch`, `npm run typecheck`, and `npm run build && npm run preview` for the production bundle. The dev server is the right choice for local development; preview requires a build first."
+}

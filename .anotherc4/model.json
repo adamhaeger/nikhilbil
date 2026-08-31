@@ -1,0 +1,1488 @@
+{
+  "elements": {
+    "component-diy-scorer": {
+      "id": "component-diy-scorer",
+      "name": "DIY Scorer",
+      "description": "Pure domain module that grades each service task as workshop / diy_stretch / diy_ok against the owner's skill level, workspace and owned tools, with hard gates for workshop-only jobs and a human-readable reason for the verdict.",
+      "type": "component",
+      "technology": "TypeScript (pure module)",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 2560.0,
+        "y": 1475.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/lib/diyScore.ts"
+      ]
+    },
+    "person-car-owner": {
+      "id": "person-car-owner",
+      "name": "Car Owner",
+      "description": "Car enthusiast who registers their vehicles, records their DIY experience level, views the service timeline and logs completed services.",
+      "type": "person",
+      "technology": null,
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": -119.12632244258587,
+        "y": 640.8632361525862
+      },
+      "size": {
+        "width": 326.0,
+        "height": 183.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-interval-rules": {
+      "id": "component-interval-rules",
+      "name": "Service Interval Rules",
+      "description": "Pure domain module computing next-due date and mileage from time/distance intervals, deriving km-per-day from mileage readings, applying snoozes and classifying each entry into overdue / due-soon / upcoming buckets.",
+      "type": "component",
+      "technology": "TypeScript (pure module)",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 2560.0,
+        "y": 365.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/lib/intervals.ts"
+      ]
+    },
+    "component-mock-store": {
+      "id": "component-mock-store",
+      "name": "In-Memory Data Store",
+      "description": "useReducer-backed store standing in for the whole backend: holds vehicles, service plans, history, mileage readings, the DIY profile and notification prefs, and exposes the mutating actions (add vehicle, update mileage, log service, snooze, reset demo data) via React context.",
+      "type": "component",
+      "technology": "React context + useReducer",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1600.0,
+        "y": 155.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/mocks/MockDataProvider.tsx",
+        "web/src/mocks/types.ts"
+      ]
+    },
+    "component-settings-page": {
+      "id": "component-settings-page",
+      "name": "Settings Page",
+      "description": "DIY profile editor (skill level, workspace, owned tools) with a live verdict preview, notification preferences and the 'Reset demo data' action.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 960.0,
+        "y": 1550.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/settings"
+      ]
+    },
+    "container-scheduler": {
+      "id": "container-scheduler",
+      "name": "Service Scheduler & Notifier",
+      "description": "PocketBase JSVM hooks and cron jobs that recompute the service timeline from mileage/date intervals, score each task against the owner's DIY experience, and dispatch due/overdue reminders.",
+      "type": "container",
+      "technology": "PocketBase JSVM hooks, cron",
+      "tags": [],
+      "external": false,
+      "containerTechnology": "serverApp",
+      "parentId": "system-nikhilbil",
+      "position": {
+        "x": -466.0789019918609,
+        "y": -78.96793682286247
+      },
+      "size": {
+        "width": 363.0,
+        "height": 190.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-recompute-engine": {
+      "id": "component-recompute-engine",
+      "name": "Recompute Engine",
+      "description": "Client-side stand-in for the nightly cron and record-lifecycle hooks: an idempotent pure function run after every mutation that refreshes next-due dates, service statuses and DIY verdicts across the dataset.",
+      "type": "component",
+      "technology": "TypeScript (pure module)",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 2240.0,
+        "y": 0.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/mocks/recompute.ts"
+      ]
+    },
+    "system-nikhilbil": {
+      "id": "system-nikhilbil",
+      "name": "NikhilBil",
+      "description": "Car service planning app: tracks each vehicle, builds a timeline of upcoming annual services, notifies when a service is due, and flags which jobs the owner can do themselves based on their DIY experience level.",
+      "type": "softwareSystem",
+      "technology": "PocketBase + React",
+      "tags": [
+        "primary"
+      ],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": -213.0835154444082,
+        "y": 87.9633926818004
+      },
+      "size": {
+        "width": 311.0,
+        "height": 237.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-dashboard-page": {
+      "id": "component-dashboard-page",
+      "name": "Dashboard Page",
+      "description": "Landing screen: overdue / due-soon / projected-spend / potential-saving stat tiles, a 'needs attention' list, the garage strip, a 12-month spend chart and the DIY-vs-workshop split.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 320.0,
+        "y": 260.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/dashboard"
+      ]
+    },
+    "system-push-service": {
+      "id": "system-push-service",
+      "name": "Push Notification Service",
+      "description": "Web Push / FCM service that delivers 'service due' notifications to the user's device.",
+      "type": "softwareSystem",
+      "technology": "Web Push / FCM",
+      "tags": [],
+      "external": true,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": 718.9254522969533,
+        "y": 41.29751929798803
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-domain-widgets": {
+      "id": "component-domain-widgets",
+      "name": "Timeline & Vehicle Widgets",
+      "description": "Domain-aware display components reused across screens: the vehicle card, the timeline row with its status and DIY badges, and the entry details drawer.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 640.0,
+        "y": 785.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/components/timeline",
+        "web/src/components/VehicleCard.tsx"
+      ]
+    },
+    "system-vehicle-data-api": {
+      "id": "system-vehicle-data-api",
+      "name": "Vehicle Data / VIN Lookup API",
+      "description": "Third-party service that resolves a VIN or registration plate into make, model, year, engine and factory maintenance schedule.",
+      "type": "softwareSystem",
+      "technology": "REST/JSON",
+      "tags": [],
+      "external": true,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": 597.3996862129427,
+        "y": 604.316919439574
+      },
+      "size": {
+        "width": 350.0,
+        "height": 214.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-timeline-page": {
+      "id": "component-timeline-page",
+      "name": "Service Timeline Page",
+      "description": "Cross-vehicle service timeline grouped into the five due buckets, with vehicle, DIY-verdict and category filters and a toggle for snoozed entries.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 320.0,
+        "y": 1235.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/timeline"
+      ]
+    },
+    "container-web-app": {
+      "id": "container-web-app",
+      "name": "Web App (PWA)",
+      "description": "React single-page PWA: garage/vehicle management, service timeline, DIY-vs-workshop guidance, service logging and notification opt-in. Talks to PocketBase via the JS SDK and subscribes to realtime updates.",
+      "type": "container",
+      "technology": "React, TypeScript, Vite, PocketBase JS SDK, Service Worker",
+      "tags": [],
+      "external": false,
+      "containerTechnology": "webApp",
+      "parentId": "system-nikhilbil",
+      "position": {
+        "x": -368.1681484388818,
+        "y": 320.9167102482024
+      },
+      "size": {
+        "width": 387.0,
+        "height": 201.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-app-root": {
+      "id": "component-app-root",
+      "name": "App Root & Router",
+      "description": "Vite/React entry point that mounts the app, wraps it in the mock data provider and maps the seven routes (/dashboard, /garage, /vehicle/:id, /timeline, /history, /settings, 404) onto feature pages with react-router-dom.",
+      "type": "component",
+      "technology": "React 18, react-router-dom",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 0.0,
+        "y": 755.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/App.tsx",
+        "web/src/main.tsx"
+      ]
+    },
+    "component-garage-page": {
+      "id": "component-garage-page",
+      "name": "Garage Page",
+      "description": "Grid of the owner's vehicles with the entry point for adding a car, either via the simulated VIN lookup or by filling the details in manually.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 320.0,
+        "y": 450.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/garage"
+      ]
+    },
+    "container-file-store": {
+      "id": "container-file-store",
+      "name": "File Storage",
+      "description": "PocketBase file storage for vehicle photos, receipts and scanned service-book documents.",
+      "type": "container",
+      "technology": "PocketBase local filesystem / S3-compatible storage",
+      "tags": [],
+      "external": false,
+      "containerTechnology": "fileStore",
+      "parentId": "system-nikhilbil",
+      "position": {
+        "x": 643.5500261489213,
+        "y": 351.90073216980045
+      },
+      "size": {
+        "width": 321.0,
+        "height": 204.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-seed-data": {
+      "id": "component-seed-data",
+      "name": "Demo Seed & VIN Fixtures",
+      "description": "Generates the demo dataset relative to the current date so the app always opens on a realistic mix of overdue, due-soon and snoozed work; also holds the service-task catalogue, seed vehicles and the local VIN lookup fixture that simulates the vehicle data API.",
+      "type": "component",
+      "technology": "TypeScript",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1920.0,
+        "y": 167.5
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/mocks/seed"
+      ]
+    },
+    "system-oauth-provider": {
+      "id": "system-oauth-provider",
+      "name": "OAuth Identity Provider",
+      "description": "Google/GitHub OAuth2 used as a social sign-in option via PocketBase's built-in OAuth2 support.",
+      "type": "softwareSystem",
+      "technology": "OAuth2 / OIDC",
+      "tags": [],
+      "external": true,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": 669.8963353631807,
+        "y": -219.54937581088697
+      },
+      "size": {
+        "width": 301.0,
+        "height": 161.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "container-database": {
+      "id": "container-database",
+      "name": "Application Database",
+      "description": "Embedded SQLite database holding users, vehicles, service catalogue, planned/completed services, DIY skill profiles and notification state.",
+      "type": "container",
+      "technology": "SQLite (embedded in PocketBase)",
+      "tags": [],
+      "external": false,
+      "containerTechnology": "database",
+      "parentId": "system-nikhilbil",
+      "position": {
+        "x": 700.3504445316645,
+        "y": -38.98349894316914
+      },
+      "size": {
+        "width": 268.0,
+        "height": 209.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-data-hooks": {
+      "id": "component-data-hooks",
+      "name": "Data Access Hooks",
+      "description": "The single data-access seam for every view. Read hooks return the same record shapes the PocketBase SDK will return (relations as id strings, id/created/updated fields) and derive view models such as dashboard stats, timeline entries and monthly spend.",
+      "type": "component",
+      "technology": "React hooks, TypeScript",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1280.0,
+        "y": 670.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/mocks/hooks.ts"
+      ]
+    },
+    "container-pocketbase": {
+      "id": "container-pocketbase",
+      "name": "PocketBase Backend",
+      "description": "PocketBase server providing auth (email/password + OAuth2), collection REST API and realtime subscriptions for users, vehicles, service plans, service history and DIY skill profiles. Enforces per-user access rules.",
+      "type": "container",
+      "technology": "PocketBase (Go), REST, SSE",
+      "tags": [],
+      "external": false,
+      "containerTechnology": "serverApp",
+      "parentId": "system-nikhilbil",
+      "position": {
+        "x": 180.7993724258854,
+        "y": -55.78444030434112
+      },
+      "size": {
+        "width": 274.0,
+        "height": 193.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    },
+    "component-vehicle-page": {
+      "id": "component-vehicle-page",
+      "name": "Vehicle Detail Page",
+      "description": "Single-vehicle view: header with odometer and 'Update mileage', plus Timeline / History / Plan tabs showing that car's upcoming services, past logbook entries and configured intervals.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 320.0,
+        "y": 1045.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/vehicle"
+      ]
+    },
+    "component-modals": {
+      "id": "component-modals",
+      "name": "Action Modals",
+      "description": "The three write flows of the prototype: add a vehicle (VIN lookup or manual entry), update the odometer reading, and log a completed service with cost, parts and DIY flag.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 960.0,
+        "y": 565.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/components/modals"
+      ]
+    },
+    "component-charts": {
+      "id": "component-charts",
+      "name": "Charts",
+      "description": "Hand-rolled SVG visualisations: the 12-month upcoming/actual spend chart and the DIY-versus-workshop split donut.",
+      "type": "component",
+      "technology": "React, SVG",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1280.0,
+        "y": 860.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/components/charts"
+      ]
+    },
+    "component-history-page": {
+      "id": "component-history-page",
+      "name": "Service History Page",
+      "description": "Logbook of completed services across all vehicles, with the DIY-versus-workshop spend split and CSV/JSON export of the history.",
+      "type": "component",
+      "technology": "React",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 960.0,
+        "y": 1350.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/features/history"
+      ]
+    },
+    "component-formatting": {
+      "id": "component-formatting",
+      "name": "Formatting Utilities",
+      "description": "Locale-independent display helpers for distances, money in minor units, dates and relative horizons, plus the class-name merge helper used across the UI.",
+      "type": "component",
+      "technology": "TypeScript",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1600.0,
+        "y": 912.5
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/lib/format.ts",
+        "web/src/lib/cn.ts"
+      ]
+    },
+    "component-app-shell": {
+      "id": "component-app-shell",
+      "name": "App Shell",
+      "description": "Persistent layout: collapsible sidebar navigation, mobile bar, garage quick-links, live overdue/due-soon counters and the MOCK DATA pill that marks the prototype as backendless.",
+      "type": "component",
+      "technology": "React, Tailwind CSS",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 960.0,
+        "y": 50.0
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/components/layout/AppShell.tsx"
+      ]
+    },
+    "component-ui-kit": {
+      "id": "component-ui-kit",
+      "name": "UI Kit",
+      "description": "Presentational primitives shared by every screen: Card, Button, Badge, StatTile, Modal, EmptyState and the form field components.",
+      "type": "component",
+      "technology": "React, Tailwind CSS",
+      "tags": [],
+      "external": false,
+      "containerTechnology": null,
+      "parentId": "container-web-app",
+      "position": {
+        "x": 1280.0,
+        "y": 1197.5
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": [
+        "web/src/components/ui",
+        "web/src/components/forms"
+      ]
+    },
+    "system-email-provider": {
+      "id": "system-email-provider",
+      "name": "Email Provider (SMTP)",
+      "description": "Transactional email service used for account verification, password reset and service-due email reminders.",
+      "type": "softwareSystem",
+      "technology": "SMTP / API",
+      "tags": [],
+      "external": true,
+      "containerTechnology": null,
+      "parentId": null,
+      "position": {
+        "x": 746.3014756912991,
+        "y": 288.88266217768296
+      },
+      "size": {
+        "width": 220.0,
+        "height": 130.0
+      },
+      "userEdited": true,
+      "sourcePaths": []
+    }
+  },
+  "relationships": [
+    {
+      "id": "rel-owner-app-shell",
+      "sourceId": "person-car-owner",
+      "targetId": "component-app-shell",
+      "label": "Navigates between garage, timeline, history and settings using",
+      "technology": "HTTPS",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-shell",
+      "sourceId": "component-app-root",
+      "targetId": "component-app-shell",
+      "label": "Renders every route inside",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-store",
+      "sourceId": "component-app-root",
+      "targetId": "component-mock-store",
+      "label": "Wraps the application in",
+      "technology": "React context",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-dashboard",
+      "sourceId": "component-app-root",
+      "targetId": "component-dashboard-page",
+      "label": "Routes /dashboard to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-garage",
+      "sourceId": "component-app-root",
+      "targetId": "component-garage-page",
+      "label": "Routes /garage to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-vehicle",
+      "sourceId": "component-app-root",
+      "targetId": "component-vehicle-page",
+      "label": "Routes /vehicle/:id to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-timeline",
+      "sourceId": "component-app-root",
+      "targetId": "component-timeline-page",
+      "label": "Routes /timeline to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-history",
+      "sourceId": "component-app-root",
+      "targetId": "component-history-page",
+      "label": "Routes /history to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-approot-settings",
+      "sourceId": "component-app-root",
+      "targetId": "component-settings-page",
+      "label": "Routes /settings to",
+      "technology": "react-router-dom",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-shell-hooks",
+      "sourceId": "component-app-shell",
+      "targetId": "component-data-hooks",
+      "label": "Reads the vehicle list and due counters from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-dashboard-hooks",
+      "sourceId": "component-dashboard-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads dashboard stats, attention list and monthly spend from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-garage-hooks",
+      "sourceId": "component-garage-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads vehicles from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-vehicle-hooks",
+      "sourceId": "component-vehicle-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads the vehicle, its plan and its history from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-timeline-hooks",
+      "sourceId": "component-timeline-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads bucketed timeline entries from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-history-hooks",
+      "sourceId": "component-history-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads logbook entries and spend split from",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-settings-hooks",
+      "sourceId": "component-settings-page",
+      "targetId": "component-data-hooks",
+      "label": "Reads and updates the DIY profile and notification prefs via",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-settings-diy",
+      "sourceId": "component-settings-page",
+      "targetId": "component-diy-scorer",
+      "label": "Previews verdicts for sample tasks with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-hooks-store",
+      "sourceId": "component-data-hooks",
+      "targetId": "component-mock-store",
+      "label": "Reads state and dispatches actions on",
+      "technology": "React context",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-hooks-intervals",
+      "sourceId": "component-data-hooks",
+      "targetId": "component-interval-rules",
+      "label": "Buckets and dates entries using",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-hooks-format",
+      "sourceId": "component-data-hooks",
+      "targetId": "component-formatting",
+      "label": "Labels months and values with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-store-recompute",
+      "sourceId": "component-mock-store",
+      "targetId": "component-recompute-engine",
+      "label": "Refreshes derived fields after every mutation via",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-store-seed",
+      "sourceId": "component-mock-store",
+      "targetId": "component-seed-data",
+      "label": "Initialises and resets its dataset from",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-store-intervals",
+      "sourceId": "component-mock-store",
+      "targetId": "component-interval-rules",
+      "label": "Rolls plan entries forward when a service is logged using",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-recompute-intervals",
+      "sourceId": "component-recompute-engine",
+      "targetId": "component-interval-rules",
+      "label": "Computes next-due dates and statuses with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-recompute-diy",
+      "sourceId": "component-recompute-engine",
+      "targetId": "component-diy-scorer",
+      "label": "Scores every plan entry against the owner's profile with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-seed-intervals",
+      "sourceId": "component-seed-data",
+      "targetId": "component-interval-rules",
+      "label": "Derives last-done dates backwards from target horizons using",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-seed-recompute",
+      "sourceId": "component-seed-data",
+      "targetId": "component-recompute-engine",
+      "label": "Normalises the generated dataset through",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-dashboard-charts",
+      "sourceId": "component-dashboard-page",
+      "targetId": "component-charts",
+      "label": "Renders spend and DIY-split visualisations with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-history-charts",
+      "sourceId": "component-history-page",
+      "targetId": "component-charts",
+      "label": "Renders the DIY-versus-workshop split with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-dashboard-widgets",
+      "sourceId": "component-dashboard-page",
+      "targetId": "component-domain-widgets",
+      "label": "Shows the garage strip and attention rows with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-garage-widgets",
+      "sourceId": "component-garage-page",
+      "targetId": "component-domain-widgets",
+      "label": "Renders the vehicle grid with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-timeline-widgets",
+      "sourceId": "component-timeline-page",
+      "targetId": "component-domain-widgets",
+      "label": "Renders rows and the details drawer with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-vehicle-widgets",
+      "sourceId": "component-vehicle-page",
+      "targetId": "component-domain-widgets",
+      "label": "Renders per-vehicle timeline rows with",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-garage-modals",
+      "sourceId": "component-garage-page",
+      "targetId": "component-modals",
+      "label": "Opens the add-vehicle flow from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-vehicle-modals",
+      "sourceId": "component-vehicle-page",
+      "targetId": "component-modals",
+      "label": "Opens the update-mileage and log-service flows from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-widgets-modals",
+      "sourceId": "component-domain-widgets",
+      "targetId": "component-modals",
+      "label": "Launches the log-service flow from a timeline entry via",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-modals-hooks",
+      "sourceId": "component-modals",
+      "targetId": "component-data-hooks",
+      "label": "Writes new vehicles, mileage readings and service logs through",
+      "technology": "React hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-modals-seed",
+      "sourceId": "component-modals",
+      "targetId": "component-seed-data",
+      "label": "Resolves a VIN against the local fixture in",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-modals-ui",
+      "sourceId": "component-modals",
+      "targetId": "component-ui-kit",
+      "label": "Built from the dialog and form primitives in",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-widgets-ui",
+      "sourceId": "component-domain-widgets",
+      "targetId": "component-ui-kit",
+      "label": "Built from the card and badge primitives in",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-dashboard-ui",
+      "sourceId": "component-dashboard-page",
+      "targetId": "component-ui-kit",
+      "label": "Lays out stat tiles and cards from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-timeline-ui",
+      "sourceId": "component-timeline-page",
+      "targetId": "component-ui-kit",
+      "label": "Uses filters, cards and empty states from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-history-ui",
+      "sourceId": "component-history-page",
+      "targetId": "component-ui-kit",
+      "label": "Uses cards, buttons and empty states from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-settings-ui",
+      "sourceId": "component-settings-page",
+      "targetId": "component-ui-kit",
+      "label": "Builds the profile form from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-vehicle-ui",
+      "sourceId": "component-vehicle-page",
+      "targetId": "component-ui-kit",
+      "label": "Builds the header and tabs from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-garage-ui",
+      "sourceId": "component-garage-page",
+      "targetId": "component-ui-kit",
+      "label": "Uses buttons and empty states from",
+      "technology": "React",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-ui-format",
+      "sourceId": "component-ui-kit",
+      "targetId": "component-formatting",
+      "label": "Composes class names and formats values with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-widgets-format",
+      "sourceId": "component-domain-widgets",
+      "targetId": "component-formatting",
+      "label": "Formats distances, dates and money with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-charts-format",
+      "sourceId": "component-charts",
+      "targetId": "component-formatting",
+      "label": "Labels axes and totals with",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-format-intervals",
+      "sourceId": "component-formatting",
+      "targetId": "component-interval-rules",
+      "label": "Uses the day/month constants of",
+      "technology": "TypeScript",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-owner-uses-system",
+      "sourceId": "person-car-owner",
+      "targetId": "system-nikhilbil",
+      "label": "Plans and tracks car servicing with",
+      "technology": "HTTPS",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-system-vehicle-api",
+      "sourceId": "system-nikhilbil",
+      "targetId": "system-vehicle-data-api",
+      "label": "Identifies vehicles and fetches factory schedules from",
+      "technology": "HTTPS/JSON",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-system-email",
+      "sourceId": "system-nikhilbil",
+      "targetId": "system-email-provider",
+      "label": "Sends service reminders and account emails via",
+      "technology": "SMTP",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-system-push",
+      "sourceId": "system-nikhilbil",
+      "targetId": "system-push-service",
+      "label": "Sends due-service push notifications via",
+      "technology": "Web Push",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-system-oauth",
+      "sourceId": "system-nikhilbil",
+      "targetId": "system-oauth-provider",
+      "label": "Authenticates users via",
+      "technology": "OAuth2",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-owner-webapp",
+      "sourceId": "person-car-owner",
+      "targetId": "container-web-app",
+      "label": "Views service timeline and logs completed services using",
+      "technology": "HTTPS",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-webapp-pocketbase",
+      "sourceId": "container-web-app",
+      "targetId": "container-pocketbase",
+      "label": "Reads/writes vehicles, plans and history via REST and realtime subscriptions",
+      "technology": "HTTPS/JSON, SSE",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-pocketbase-db",
+      "sourceId": "container-pocketbase",
+      "targetId": "container-database",
+      "label": "Reads/writes application data in",
+      "technology": "SQLite",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-pocketbase-files",
+      "sourceId": "container-pocketbase",
+      "targetId": "container-file-store",
+      "label": "Stores and serves vehicle photos and receipts in",
+      "technology": "File API / S3",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-scheduler-db",
+      "sourceId": "container-scheduler",
+      "targetId": "container-database",
+      "label": "Reads due dates/mileage and writes computed timeline entries to",
+      "technology": "SQLite",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-scheduler-pocketbase",
+      "sourceId": "container-scheduler",
+      "targetId": "container-pocketbase",
+      "label": "Runs inside and extends record lifecycle of",
+      "technology": "PocketBase JSVM hooks",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-scheduler-vehicle-api",
+      "sourceId": "container-scheduler",
+      "targetId": "system-vehicle-data-api",
+      "label": "Looks up VIN/plate details and maintenance intervals from",
+      "technology": "HTTPS/JSON",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-scheduler-email",
+      "sourceId": "container-scheduler",
+      "targetId": "system-email-provider",
+      "label": "Sends service-due emails via",
+      "technology": "SMTP",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-scheduler-push",
+      "sourceId": "container-scheduler",
+      "targetId": "system-push-service",
+      "label": "Pushes service-due notifications via",
+      "technology": "Web Push / HTTPS",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-pocketbase-oauth",
+      "sourceId": "container-pocketbase",
+      "targetId": "system-oauth-provider",
+      "label": "Verifies social sign-in tokens with",
+      "technology": "OAuth2",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-push-owner",
+      "sourceId": "system-push-service",
+      "targetId": "person-car-owner",
+      "label": "Delivers service reminders to",
+      "technology": "Web Push",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    },
+    {
+      "id": "rel-webapp-files",
+      "sourceId": "container-web-app",
+      "targetId": "container-file-store",
+      "label": "Displays vehicle photos and receipts from",
+      "technology": "HTTPS",
+      "direction": "unidirectional",
+      "tags": [],
+      "sourceHandle": null,
+      "targetHandle": null,
+      "userEdited": false
+    }
+  ],
+  "codeDiagrams": [],
+  "codeDiagramRelevance": {},
+  "lastAnalysedAt": "2026-08-28T12:59:57Z"
+}
